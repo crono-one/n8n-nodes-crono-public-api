@@ -11,7 +11,10 @@ export class CronoPublicApi implements ICredentialType {
 	documentationUrl = 'https://ext.crono.one/docs';
 	displayName = 'Crono Public API';
 
-	icon: Icon = 'file:../nodes/CronoPublicApi/crono.svg'
+	icon: Icon = {
+		light: 'file:../nodes/CronoPublicApi/crono.svg',
+		dark: 'file:../nodes/CronoPublicApi/crono.dark.svg',
+	};
 
 	properties: INodeProperties[] = [
 		{
