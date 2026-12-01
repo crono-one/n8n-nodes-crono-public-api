@@ -356,9 +356,10 @@ export class CronoPublicApi implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Crono',
 		name: 'cronoPublicApi',
-		icon: 'file:/crono.svg',
+		icon: { light: 'file:crono.svg', dark: 'file:crono.dark.svg' },
 		group: ['input'],
 		version: 1,
+		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Consume the Crono Public API',
 		defaults: {
 			name: 'Crono Public API',
@@ -571,9 +572,9 @@ export class CronoPublicApi implements INodeType {
 						action: 'Add contacts to a sequence',
 					},
 					{ name: 'Create', value: 'create', action: 'Create a sequence' },
-					{ name: 'Search Sequence', value: 'search', action: 'Search sequence' },
+					{ name: 'Search', value: 'search', action: 'Search sequence' },
 					{
-						name: 'Search Sequence Details',
+						name: 'Search Details',
 						value: 'searchDetails',
 						action: 'Search sequence details',
 					},
