@@ -1,3 +1,9 @@
+## [1.8.1](https://github.com/crono-one/n8n-nodes-crono-public-api/compare/v1.8.0...v1.8.1) (2026-12-01)
+
+### Bug Fixes
+
+* address n8n community node review ([d3c5da5](https://github.com/crono-one/n8n-nodes-crono-public-api/commit/d3c5da5af2a78f09b2cea7479f165aa688061218))
+
 ## [1.8.0](https://github.com/crono-one/n8n-nodes-crono-public-api/compare/v1.7.0...v1.8.0) (2026-11-25)
 
 ### Features
