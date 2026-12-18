@@ -572,6 +572,11 @@ export class CronoPublicApi implements INodeType {
 						action: 'Add contacts to a sequence',
 					},
 					{ name: 'Create', value: 'create', action: 'Create a sequence' },
+					{
+						name: 'Create Single-Use',
+						value: 'createSingleUse',
+						action: 'Create a single use sequence for a contact',
+					},
 					{ name: 'Search', value: 'search', action: 'Search sequence' },
 					{
 						name: 'Search Details',
@@ -1015,7 +1020,15 @@ export class CronoPublicApi implements INodeType {
 				displayOptions: {
 					show: {
 						resource: ['company', 'contact', 'deal', 'note', 'task', 'list', 'sequence'],
-						operation: ['create', 'update', 'import', 'sync', 'addContacts', 'stopContactSequence'],
+						operation: [
+							'create',
+							'update',
+							'import',
+							'sync',
+							'addContacts',
+							'stopContactSequence',
+							'createSingleUse',
+						],
 					},
 				},
 				description: 'Whether to send a raw JSON data payload',
@@ -1028,7 +1041,15 @@ export class CronoPublicApi implements INodeType {
 				displayOptions: {
 					show: {
 						resource: ['company', 'contact', 'deal', 'note', 'task', 'list', 'sequence'],
-						operation: ['create', 'update', 'import', 'sync', 'addContacts', 'stopContactSequence'],
+						operation: [
+							'create',
+							'update',
+							'import',
+							'sync',
+							'addContacts',
+							'stopContactSequence',
+							'createSingleUse',
+						],
 						useRawJsonData: [true],
 					},
 				},
@@ -1045,7 +1066,15 @@ export class CronoPublicApi implements INodeType {
 				displayOptions: {
 					show: {
 						resource: ['company', 'contact', 'deal', 'note', 'task', 'list', 'sequence'],
-						operation: ['create', 'update', 'import', 'sync', 'addContacts', 'stopContactSequence'],
+						operation: [
+							'create',
+							'update',
+							'import',
+							'sync',
+							'addContacts',
+							'stopContactSequence',
+							'createSingleUse',
+						],
 						useRawJsonData: [false],
 					},
 				},
@@ -6761,7 +6790,67 @@ export class CronoPublicApi implements INodeType {
 					},
 				},
 				description:
-					'Array of sequence steps. Each step can include Type, Subtype, Automatic, ReplyToThread, Delay, ScheduleTime, TemplateId, Subject, Content, and Description.',
+					'Array of sequence steps. Each step can include Type, Subtype, Automatic, ReplyToThread, Delay, ScheduleTime, StartImmediately, TemplateId, Subject, Content, and Description. Set StartImmediately to true on the first step, with Delay 0, to start it as soon as the contact is added, ignoring ScheduleTime.',
+			},
+			{
+				displayName: 'Contact ID',
+				name: 'strategySingleUseProspectId',
+				type: 'string',
+				default: '',
+				required: true,
+				displayOptions: {
+					show: {
+						resource: ['sequence'],
+						operation: ['createSingleUse'],
+						useRawJsonData: [false],
+					},
+				},
+				description: 'Contact object ID to create the single-use sequence on',
+			},
+			{
+				displayName: 'Company ID',
+				name: 'strategySingleUseAccountId',
+				type: 'string',
+				default: '',
+				required: true,
+				displayOptions: {
+					show: {
+						resource: ['sequence'],
+						operation: ['createSingleUse'],
+						useRawJsonData: [false],
+					},
+				},
+				description: 'Company object ID the contact belongs to',
+			},
+			{
+				displayName: 'Name',
+				name: 'strategySingleUseName',
+				type: 'string',
+				default: '',
+				displayOptions: {
+					show: {
+						resource: ['sequence'],
+						operation: ['createSingleUse'],
+						useRawJsonData: [false],
+					},
+				},
+				description: 'Sequence name. A default name is generated when empty.',
+			},
+			{
+				displayName: 'Steps (JSON)',
+				name: 'strategySingleUseSteps',
+				type: 'json',
+				default: [],
+				required: true,
+				displayOptions: {
+					show: {
+						resource: ['sequence'],
+						operation: ['createSingleUse'],
+						useRawJsonData: [false],
+					},
+				},
+				description:
+					'Array of sequence steps. Each step can include Type, Subtype, Automatic, ReplyToThread, Delay, ScheduleTime, StartImmediately, TemplateId, Subject, Content, and Description. Set StartImmediately to true on the first step, with Delay 0, to start it as soon as the contact is added, ignoring ScheduleTime.',
 			},
 			{
 				displayName: 'Title',
@@ -9190,6 +9279,35 @@ export class CronoPublicApi implements INodeType {
 								data.Shared = true;
 							}
 							const steps = getJsonArrayParameter(this, 'strategyCreateSteps', itemIndex);
+							if (steps.length) {
+								data.Steps = steps;
+							}
+							Object.assign(data, getAdditionalFields(this, 'dataAdditionalFields', itemIndex));
+						}
+						body = { data };
+					} else if (operation === 'createSingleUse') {
+						method = 'POST';
+						endpoint = `${endpoint}/single-use`;
+						const data: IDataObject = useRawJsonData
+							? getJsonParameter(this, 'data', itemIndex)
+							: {};
+						if (!useRawJsonData) {
+							addIfNotEmpty(
+								data,
+								'Name',
+								this.getNodeParameter('strategySingleUseName', itemIndex, ''),
+							);
+							addIfNotEmpty(
+								data,
+								'ProspectId',
+								this.getNodeParameter('strategySingleUseProspectId', itemIndex, ''),
+							);
+							addIfNotEmpty(
+								data,
+								'AccountId',
+								this.getNodeParameter('strategySingleUseAccountId', itemIndex, ''),
+							);
+							const steps = getJsonArrayParameter(this, 'strategySingleUseSteps', itemIndex);
 							if (steps.length) {
 								data.Steps = steps;
 							}
