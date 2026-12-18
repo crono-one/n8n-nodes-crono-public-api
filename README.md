@@ -26,7 +26,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 - Lists: Search
 - Notes: Create, Get, Get Many, Search
 - Pipelines: Get Many
-- Strategies: Search, Search Details
+- Strategies: Add Contacts, Create, Create Single-Use, Search, Search Details, Stop Contact Sequence
 - Tasks: Create, Search
 - Users: Get, Get Many, Search
 
