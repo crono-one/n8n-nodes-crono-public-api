@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/crono-one/n8n-nodes-crono-public-api/compare/v1.8.1...v1.9.0) (2026-12-18)
+
+### Features
+
+* support start immediately on sequence steps and add single-use sequence creation ([87b981d](https://github.com/crono-one/n8n-nodes-crono-public-api/commit/87b981d7f7d063a19af0ca2823f6de1d82f9fc7e))
+
 ## [1.8.1](https://github.com/crono-one/n8n-nodes-crono-public-api/compare/v1.8.0...v1.8.1) (2026-12-01)
 
 ### Bug Fixes
