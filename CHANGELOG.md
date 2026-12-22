@@ -1,3 +1,9 @@
+## [1.9.1](https://github.com/crono-one/n8n-nodes-crono-public-api/compare/v1.9.0...v1.9.1) (2026-12-22)
+
+### Bug Fixes
+
+* [Claudia] document read-only custom fields on create and update ([7f3575d](https://github.com/crono-one/n8n-nodes-crono-public-api/commit/7f3575d51a37adfe872d4d5b5dcd3d5bb4ecbf6a))
+
 ## [1.9.0](https://github.com/crono-one/n8n-nodes-crono-public-api/compare/v1.8.1...v1.9.0) (2026-12-18)
 
 ### Features
