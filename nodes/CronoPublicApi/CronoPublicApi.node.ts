@@ -1300,7 +1300,7 @@ export class CronoPublicApi implements INodeType {
 						useRawJsonData: [false],
 					},
 				},
-				description: 'Custom field values keyed by external property ID',
+				description: 'Custom field values keyed by external property ID. A read-only CRM field (isEditable false) only accepts its default value.',
 			},
 			{
 				displayName: 'LinkedIn Numeric ID',
@@ -1494,7 +1494,7 @@ export class CronoPublicApi implements INodeType {
 						useRawJsonData: [false],
 					},
 				},
-				description: 'Custom field values keyed by external property ID',
+				description: 'Custom field values keyed by external property ID. Read-only CRM fields (isEditable false) are rejected.',
 			},
 			{
 				displayName: 'LinkedIn Numeric ID',
@@ -1966,7 +1966,7 @@ export class CronoPublicApi implements INodeType {
 						useRawJsonData: [false],
 					},
 				},
-				description: 'Custom field values keyed by external property ID',
+				description: 'Custom field values keyed by external property ID. A read-only CRM field (isEditable false) only accepts its default value.',
 			},
 			{
 				displayName: 'G2 Public ID',
@@ -2243,7 +2243,7 @@ export class CronoPublicApi implements INodeType {
 						useRawJsonData: [false],
 					},
 				},
-				description: 'Custom field values keyed by external property ID',
+				description: 'Custom field values keyed by external property ID. Read-only CRM fields (isEditable false) are rejected.',
 			},
 			{
 				displayName: 'Mobile Phone',
@@ -2714,7 +2714,7 @@ export class CronoPublicApi implements INodeType {
 						useRawJsonData: [false],
 					},
 				},
-				description: 'Custom field values keyed by external property ID',
+				description: 'Custom field values keyed by external property ID. A read-only CRM field (isEditable false) only accepts its default value.',
 			},
 			{
 				displayName: 'User ID',
@@ -2873,7 +2873,7 @@ export class CronoPublicApi implements INodeType {
 						useRawJsonData: [false],
 					},
 				},
-				description: 'Custom field values keyed by external property ID',
+				description: 'Custom field values keyed by external property ID. Read-only CRM fields (isEditable false) are rejected.',
 			},
 			{
 				displayName: 'User ID',
